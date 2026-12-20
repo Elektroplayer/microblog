@@ -5,6 +5,7 @@ import User from '../struct/User.js';
 import createHttpError from 'http-errors';
 import { Feed } from 'feed';
 import PostModel from '../models/PostModel.js';
+import Link from '../struct/Link.js';
 
 const router = Router();
 
@@ -53,6 +54,10 @@ router.get('/{*splat}', async (req, res) => {
 
         if (req.path === '/' || req.path === '/index.html') {
             data['postList'] = await Post.postListHtml();
+        }
+
+        if (req.path === '/links' || req.path === '/links/') {
+            data['linksList'] = await Link.getLinksList();
         }
 
         const context = (await req.user?.getContext()) ?? User.defaultContext;
