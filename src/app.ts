@@ -6,9 +6,12 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { errorsHandler } from './middleware/errorsHandler.js';
 import { loadUser } from './middleware/auth.js';
+import apiCommentsRouter from './routes/comments.js';
+import compression from 'compression';
 
 export const app = express();
 
+app.use(compression());
 app.use(helmet());
 app.use(cookieParser());
 app.use(express.json({ limit: '100kb' }));
@@ -19,6 +22,7 @@ app.get('/favicon.svg', (req, res) => {
 });
 
 app.use('/api/users', apiUsersRouter);
+app.use('/api', apiCommentsRouter);
 app.use('/p', loadUser, postsRouter);
 app.use('/', loadUser, rootRouter);
 

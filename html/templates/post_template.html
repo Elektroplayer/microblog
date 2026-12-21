@@ -4,6 +4,7 @@
         <title>{{data.title}}</title>
         {{component.header.html}} {{component.base.css}} {{component.post.css}}
         {{component.nav.css}}
+        <script src="/js/comments.js" defer></script>
     </head>
     <body>
         <header>
@@ -11,11 +12,45 @@
             <h1>{{data.title}}</h1>
             <div class="description">{{data.description}}</div>
         </header>
-        {{data.content}}
+
+        <main>{{data.content}}</main>
+
         <footer>
-            <a href="/"> На главную</a>
+            <a href="/">На главную</a>
             <span class="spacer"></span>
             <div class="meta">{{data.meta}}</div>
         </footer>
+
+        <section id="comments">
+            <h2>Комментарии</h2>
+
+            <form id="comment-form">
+                <div id="reply-info" hidden>
+                    <span>Ответ на <a id="reply-target" href="#"></a></span>
+                    <button id="reply-cancel" type="button">Отмена</button>
+                </div>
+
+                <textarea
+                    id="comment-input"
+                    name="content"
+                    placeholder="Написать комментарий..."
+                    maxlength="10000"
+                    required
+                ></textarea>
+
+                <div class="comment-form-footer">
+                    <div id="comment-form-status" aria-live="polite"></div>
+                    <button type="submit">Отправить</button>
+                </div>
+            </form>
+
+            <div id="comments-list"></div>
+            <div id="comments-loader"></div>
+
+            <div id="comments-status" aria-live="polite"></div>
+            <button id="comments-more" type="button" hidden>
+                Загрузить ещё
+            </button>
+        </section>
     </body>
 </html>

@@ -1,28 +1,24 @@
 nav {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 0 0 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
 }
 
 nav .spacer {
-  flex: 1;
-}
-
-nav a {
-  margin: 0;
+    flex: 1;
 }
 
 .account {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .avatar {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
 }

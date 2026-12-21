@@ -12,22 +12,17 @@
 }
 
 body {
-    margin: 0;
+    margin: 0 auto;
     padding: 2rem 1.2rem;
+    max-width: var(--max);
     background: var(--bg);
     color: var(--fg);
-
     font:
         16px/1.7 ui-monospace,
         SFMono-Regular,
         Menlo,
         Consolas,
         monospace;
-
-    max-width: var(--max);
-    margin-inline: auto;
-
-    text-rendering: optimizeLegibility;
 }
 
 a {
@@ -35,29 +30,30 @@ a {
     text-decoration: none;
 }
 
-a:hover {
+a:hover,
+a:focus-visible {
     text-decoration: underline;
 }
 
 a:focus-visible {
-    outline: none;
-    text-decoration: underline;
+    outline: 0;
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
 }
 
-input {
-    box-sizing: border-box;
+input,
+textarea {
     min-height: 44px;
     padding: 9px;
-
     font: inherit;
     line-height: 1.4;
     color: var(--fg);
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 4px;
+}
 
+input {
     transition:
         border-color 150ms ease,
         background-color 150ms ease;
@@ -68,10 +64,8 @@ button {
     align-items: center;
     justify-content: center;
     gap: 8px;
-
     min-height: 44px;
     padding: 10px 14px;
-
     font: inherit;
     line-height: 1.4;
     color: var(--fg);
@@ -86,12 +80,12 @@ button:hover {
 }
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+textarea:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
 }
 
-/* Иконка */
 button svg {
     display: block;
     width: 24px;
@@ -99,7 +93,6 @@ button svg {
     flex-shrink: 0;
 }
 
-/* Только иконка, без текста */
 button.icon-only {
     width: 44px;
     min-width: 44px;
@@ -108,7 +101,7 @@ button.icon-only {
 
 button:disabled {
     opacity: 0.5;
-    cursor: wait;
+    cursor: not-allowed;
 }
 
 [hidden] {
