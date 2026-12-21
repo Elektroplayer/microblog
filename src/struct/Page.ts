@@ -96,18 +96,6 @@ export default class Page {
                 continue;
             }
 
-            // if (contentType === 'text/javascript') {
-            //     Page.files.set(fileUrl, {
-            //         type: 'static',
-            //         content: Buffer.from(
-            //             await minifyHtml(await fs.readFile(filePath, 'utf8')),
-            //         ),
-            //         contentType,
-            //     });
-            //
-            //     continue;
-            // }
-
             Page.files.set(fileUrl, {
                 type: 'static',
                 content: await fs.readFile(filePath),

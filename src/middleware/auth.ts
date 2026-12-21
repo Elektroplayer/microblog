@@ -41,8 +41,12 @@ export async function loadUser(
     const user = await session.getUser();
 
     if (!user) {
-        res.clearCookie('session');
-        session.model.delete();
+        res.clearCookie('session', {
+            httpOnly: true,
+            secure: true,
+            sameSite: 'lax',
+        });
+        await session.model.delete();
         next();
         return;
     }

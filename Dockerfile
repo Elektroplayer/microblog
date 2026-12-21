@@ -32,4 +32,6 @@ COPY --from=builder /app/html ./html
 
 EXPOSE 3000
 
+USER node
+
 CMD ["node", "dist/index.js"]

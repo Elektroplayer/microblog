@@ -11,6 +11,8 @@ export default class Session {
     async getUser() {
         let userId = await this.model.getUserId();
 
+        if (userId === undefined) return null;
+
         return new User(userId);
     }
 }

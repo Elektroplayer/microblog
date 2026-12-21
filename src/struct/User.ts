@@ -1,4 +1,4 @@
-import { formatDate } from '../lib/utils.js';
+import { escapeHTML, formatDate } from '../lib/utils.js';
 import UserModel from '../models/UserModel.js';
 
 export default class User {
@@ -15,10 +15,10 @@ export default class User {
         let data = await this.model.publicData();
 
         return {
-            username: data.username,
-            displayName: data.displayName ?? data.username,
+            username: escapeHTML(data.username),
+            displayName: escapeHTML(data.displayName ?? data.username),
             createdAt: formatDate(data.createdAt),
-            navContent: `<a href="/account">${data.displayName ?? data.username}</a>`,
+            navContent: `<a href="/account">${escapeHTML(data.displayName ?? data.username)}</a>`,
         };
     }
 }

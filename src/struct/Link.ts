@@ -1,3 +1,4 @@
+import { escapeHTML } from '../lib/utils.js';
 import LinkModel from '../models/LinkModel.js';
 
 export default class Link {
@@ -5,7 +6,10 @@ export default class Link {
         let list = await LinkModel.linksList();
 
         return list
-            .map((l) => `<a href="${l.url}">${l.name}</a><br />`)
+            .map(
+                (l) =>
+                    `<a href="${escapeHTML(l.url)}">${escapeHTML(l.name)}</a><br />`,
+            )
             .join('');
     }
 }
